@@ -1,0 +1,137 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "anthropic/claude-sonnet-4",
+  "small_model": "anthropic/claude-haiku-3-5",
+
+  "instructions": [
+    "AGENTS.md",
+    ".opencode/skills/workflow-playbook/SKILL.md"
+  ],
+
+  "permission": {
+    "write": "allow",
+    "edit": "allow",
+    "bash": {
+      "npm *": "allow",
+      "npx *": "allow",
+      "pnpm *": "allow",
+      "git *": "allow",
+      "curl *": "allow",
+      "ls *": "allow",
+      "mkdir *": "allow",
+      "cp *": "allow",
+      "mv *": "allow",
+      "cat *": "allow",
+      "grep *": "allow",
+      "rm -rf node_modules": "allow",
+      "rm -rf .nuxt": "allow",
+      "rm -rf dist": "allow",
+      "rm -rf *": "deny",
+      "rm -r *": "deny",
+      "sudo *": "deny",
+      "chmod 777 *": "deny"
+    },
+    "skill": {
+      "workflow-playbook": "allow",
+      "nuxt3-fullstack-guide": "allow",
+      "frontend-design": "allow",
+      "ui-ux-pro-max": "allow",
+      "skill-creator": "allow",
+      "*": "ask"
+    }
+  },
+
+  "agent": {
+    "orchestrator": {
+      "description": "Full-stack development workflow orchestrator. Coordinates 8-phase development cycle.",
+      "model": "anthropic/claude-sonnet-4",
+      "temperature": 0.3,
+      "max_steps": 80,
+      "tools": {
+        "write": true,
+        "edit": true,
+        "bash": true,
+        "web_search": true,
+        "web_fetch": true,
+        "task": true
+      },
+      "task_permissions": ["architect", "backend-dev", "frontend-dev", "tester", "reviewer"]
+    },
+
+    "architect": {
+      "description": "System architect. Designs types, API contracts, and database schema.",
+      "model": "anthropic/claude-sonnet-4",
+      "temperature": 0.2,
+      "max_steps": 25,
+      "tools": {
+        "write": true,
+        "edit": true,
+        "bash": false
+      }
+    },
+
+    "backend-dev": {
+      "description": "Backend developer. Implements Nuxt server API routes and Prisma operations.",
+      "model": "anthropic/claude-sonnet-4",
+      "temperature": 0.1,
+      "max_steps": 30,
+      "tools": {
+        "write": true,
+        "edit": true,
+        "bash": true
+      }
+    },
+
+    "frontend-dev": {
+      "description": "Frontend developer. Implements Vue components, pages, and composables.",
+      "model": "anthropic/claude-sonnet-4",
+      "temperature": 0.1,
+      "max_steps": 30,
+      "tools": {
+        "write": true,
+        "edit": true,
+        "bash": true
+      }
+    },
+
+    "tester": {
+      "description": "Test engineer. Writes Vitest unit tests and integration tests.",
+      "model": "anthropic/claude-sonnet-4",
+      "temperature": 0.1,
+      "max_steps": 30,
+      "tools": {
+        "write": true,
+        "edit": true,
+        "bash": true
+      }
+    },
+
+    "reviewer": {
+      "description": "Code reviewer. Reviews code for quality, security, and AGENTS.md compliance.",
+      "model": "anthropic/claude-sonnet-4",
+      "temperature": 0.1,
+      "max_steps": 25,
+      "tools": {
+        "write": false,
+        "edit": false,
+        "bash": false
+      }
+    }
+  },
+
+  "compaction": {
+    "mode": "auto",
+    "reserved_tokens": 8000
+  },
+
+  "watcher": {
+    "ignore": [
+      "node_modules/**",
+      ".nuxt/**",
+      ".output/**",
+      "dist/**",
+      "generated/**",
+      ".git/**"
+    ]
+  }
+}
